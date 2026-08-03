@@ -7,12 +7,12 @@
 //    (see the README), not by hiding this config.
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID",
+  apiKey: AIzaSyARx2iPmDAhboeWs58-62vQiSu0ILS1A7I"
+  authDomain: "agriculture-19c96.firebaseapp.com",
+  projectId: "agriculture-19c96",
+  storageBucket: "agriculture-19c96.firebasestorage.app",
+  messagingSenderId: "699349264562"
+  appId: "1:699349264562:web:e155e0696beacbeef201ab"
 };
 
 firebase.initializeApp(firebaseConfig);
