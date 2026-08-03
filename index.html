@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Market — Buy &amp; Sell Agriculture Products</title>
+<meta name="description" content="A community marketplace to buy and sell agriculture products with full product details, plus a board for feedback and improvement tips.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="furrows" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <span class="brand">🌾 Field Market</span>
+    <nav class="nav">
+      <a href="#market">Marketplace</a>
+      <a href="#sell">Sell</a>
+      <a href="#feedback">Feedback</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero wrap">
+    <p class="eyebrow">Buy &amp; sell agriculture products</p>
+    <h1>Straight from the<br>field to your buyer.</h1>
+    <p class="hero-sub">
+      List seeds, tools, produce, or livestock supplies with full
+      product and company details. Browse what other growers are
+      selling nearby. Then tell us what worked and what to improve.
+    </p>
+    <div class="hero-actions">
+      <a href="#market" class="btn btn-primary">Browse products ↓</a>
+      <a href="#sell" class="btn btn-ghost">List a product</a>
+    </div>
+  </section>
+
+  <section class="market-section wrap" id="market">
+    <div class="section-header">
+      <h2>Marketplace</h2>
+      <select id="filterCategory" aria-label="Filter by category">
+        <option value="">All categories</option>
+        <option>Seeds &amp; Saplings</option>
+        <option>Fertilizer &amp; Soil</option>
+        <option>Pesticides &amp; Crop Protection</option>
+        <option>Tools &amp; Equipment</option>
+        <option>Produce</option>
+        <option>Livestock &amp; Dairy</option>
+        <option>Irrigation</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div id="productGrid" class="product-grid">
+      <p class="empty-state" id="marketEmpty">No products listed yet. Be the first to sell below.</p>
+    </div>
+  </section>
+
+  <section class="sell-section wrap" id="sell">
+    <h2>List a product</h2>
+    <p class="section-sub">Add full product and company details so buyers know exactly what they're getting.</p>
+
+    <form id="productForm" novalidate>
+      <div class="form-grid">
+        <div class="form-row">
+          <label for="pName">Product name</label>
+          <input type="text" id="pName" placeholder="e.g. Organic Wheat Seeds — HD 3086" required>
+        </div>
+        <div class="form-row">
+          <label for="pCompany">Company / brand name</label>
+          <input type="text" id="pCompany" placeholder="e.g. Saini Agro Seeds Pvt. Ltd." required>
+        </div>
+
+        <div class="form-row">
+          <label for="pCategory">Category</label>
+          <select id="pCategory" required>
+            <option value="" disabled selected>Choose a category</option>
+            <option>Seeds &amp; Saplings</option>
+            <option>Fertilizer &amp; Soil</option>
+            <option>Pesticides &amp; Crop Protection</option>
+            <option>Tools &amp; Equipment</option>
+            <option>Produce</option>
+            <option>Livestock &amp; Dairy</option>
+            <option>Irrigation</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="pPrice">Price</label>
+          <input type="text" id="pPrice" placeholder="e.g. ₹450 / 5 kg bag" required>
+        </div>
+
+        <div class="form-row">
+          <label for="pQuantity">Quantity / pack size available</label>
+          <input type="text" id="pQuantity" placeholder="e.g. 50 bags of 5kg">
+        </div>
+        <div class="form-row">
+          <label for="pUnit">Unit of sale</label>
+          <input type="text" id="pUnit" placeholder="e.g. per kg, per bag, per litre, per unit">
+        </div>
+
+        <div class="form-row">
+          <label for="pMfgDate">Manufacture date</label>
+          <input type="text" id="pMfgDate" placeholder="e.g. Jan 2026 (optional)">
+        </div>
+        <div class="form-row">
+          <label for="pExpiry">Expiry / best-before</label>
+          <input type="text" id="pExpiry" placeholder="e.g. Dec 2026 (optional)">
+        </div>
+
+        <div class="form-row">
+          <label for="pSeller">Your name</label>
+          <input type="text" id="pSeller" placeholder="e.g. Gourav Saini" required>
+        </div>
+        <div class="form-row">
+          <label for="pContact">Contact (phone or email)</label>
+          <input type="text" id="pContact" placeholder="How buyers can reach you" required>
+        </div>
+
+        <div class="form-row">
+          <label for="pLocation">Location</label>
+          <input type="text" id="pLocation" placeholder="Village / town / district">
+        </div>
+        <div class="form-row">
+          <label for="pImage">Product image URL</label>
+          <input type="text" id="pImage" placeholder="Paste an image link (optional)">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="pDesc">Full product details</label>
+        <textarea id="pDesc" rows="4" placeholder="Specifications, quality/grade, condition, ingredients, certification, anything a buyer should know" required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">List product</button>
+      <p class="form-note">Saved on this device only — see the note below to make listings visible to everyone.</p>
+    </form>
+  </section>
+
+  <section class="growth wrap" id="growth">
+    <div class="growth-panel">
+      <svg id="plantSvg" viewBox="0 0 120 140" aria-hidden="true">
+        <line x1="60" y1="140" x2="60" y2="70" stroke="#8BA888" stroke-width="4" id="stem"/>
+        <g id="leaves"></g>
+      </svg>
+      <div class="growth-text">
+        <p class="eyebrow">This market has grown from</p>
+        <p class="growth-count"><span id="activityCount">0</span> listings &amp; notes</p>
+        <p class="growth-hint">Every listing and note adds to the field.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="feedback-section wrap" id="feedback">
+    <h2>Feedback &amp; improvement tips</h2>
+    <p class="section-sub">Tell us what worked, what didn't, and what to add next.</p>
+
+    <form id="feedbackForm" novalidate>
+      <div class="form-row">
+        <label for="fName">Your name</label>
+        <input type="text" id="fName" placeholder="e.g. Gourav Saini" required>
+      </div>
+
+      <div class="form-row">
+        <label for="fCategory">Topic</label>
+        <select id="fCategory" required>
+          <option value="" disabled selected>Choose a topic</option>
+          <option>Buying experience</option>
+          <option>Selling experience</option>
+          <option>Site design</option>
+          <option>Feature request</option>
+          <option>General</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="fRating">How useful was this site to you?</label>
+        <div class="stars" id="starRow" role="radiogroup" aria-label="Rating">
+          <button type="button" class="star" data-value="1" role="radio" aria-checked="false" aria-label="1 star">★</button>
+          <button type="button" class="star" data-value="2" role="radio" aria-checked="false" aria-label="2 stars">★</button>
+          <button type="button" class="star" data-value="3" role="radio" aria-checked="false" aria-label="3 stars">★</button>
+          <button type="button" class="star" data-value="4" role="radio" aria-checked="false" aria-label="4 stars">★</button>
+          <button type="button" class="star" data-value="5" role="radio" aria-checked="false" aria-label="5 stars">★</button>
+        </div>
+        <input type="hidden" id="fRating" value="0">
+      </div>
+
+      <div class="form-row">
+        <label for="fMessage">Feedback &amp; improvement tips</label>
+        <textarea id="fMessage" rows="4" placeholder="What should this marketplace improve?" required></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Submit feedback</button>
+    </form>
+
+    <div class="notes-header">
+      <h3>What people are saying</h3>
+      <button id="clearFeedbackBtn" class="btn btn-ghost">Clear all</button>
+    </div>
+    <div id="notesList" class="notes-list">
+      <p class="empty-state" id="feedbackEmpty">No feedback yet. Be the first to leave a note above.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <p>Built by <strong>Gourav Saini</strong></p>
+    <p class="footer-sub">Made for GitHub Pages — deploy <code>index.html</code>, <code>style.css</code> and <code>script.js</code> as-is.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

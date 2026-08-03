@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Field Market</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="furrows" aria-hidden="true"></div>
+
+<!-- LOGIN GATE -->
+<section id="loginGate" class="login-gate">
+  <div class="login-box">
+    <p class="eyebrow">Field Market</p>
+    <h1 class="login-title">Admin sign in</h1>
+    <p class="login-sub">This only hides the panel from casual visitors — see the note in the README about why it isn't real security.</p>
+    <form id="loginForm">
+      <input type="password" id="adminPassword" placeholder="Admin password" autocomplete="current-password" required>
+      <button type="submit" class="btn btn-primary">Enter</button>
+    </form>
+    <p id="loginError" class="login-error" hidden>Wrong password — try again.</p>
+  </div>
+</section>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel" class="admin-wrap" hidden>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <span class="brand">🌾 Field Market <span class="admin-tag">Admin</span></span>
+      <nav class="nav">
+        <a href="index.html">View site ↗</a>
+        <button id="logoutBtn" class="btn btn-ghost">Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="stats-row">
+      <div class="stat-card">
+        <span class="tag">Products</span>
+        <p class="stat-num" id="statProducts">0</p>
+      </div>
+      <div class="stat-card">
+        <span class="tag">Feedback notes</span>
+        <p class="stat-num" id="statFeedback">0</p>
+      </div>
+      <div class="stat-card">
+        <span class="tag">Average rating</span>
+        <p class="stat-num" id="statRating">–</p>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <div class="section-header">
+        <h2>Products</h2>
+        <div class="admin-actions">
+          <button id="exportProductsBtn" class="btn btn-ghost">Export CSV</button>
+          <button id="clearProductsBtn" class="btn btn-ghost danger">Delete all</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="productsTable">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Seller</th>
+              <th>Contact</th>
+              <th>Location</th>
+              <th>Listed</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="productsBody"></tbody>
+        </table>
+        <p class="empty-state" id="productsEmpty">No products listed yet.</p>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <div class="section-header">
+        <h2>Feedback</h2>
+        <div class="admin-actions">
+          <button id="exportFeedbackBtn" class="btn btn-ghost">Export CSV</button>
+          <button id="clearFeedbackBtn" class="btn btn-ghost danger">Delete all</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="feedbackTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Topic</th>
+              <th>Rating</th>
+              <th>Message</th>
+              <th>Date</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="feedbackBody"></tbody>
+        </table>
+        <p class="empty-state" id="feedbackEmpty">No feedback yet.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>Built by <strong>Gourav Saini</strong></p>
+      <p class="footer-sub">Admin view — reads the same browser storage as <code>index.html</code>.</p>
+    </div>
+  </footer>
+
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
